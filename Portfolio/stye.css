@@ -1,0 +1,426 @@
+ :root {
+            --primary-color: #0F1C3F;   /* Deep Navy Blue (Main Brand Color) */
+            --secondary-color: #00A896; /* Vibrant Teal/Cyan (Accent/Call to Action) */
+            --highlight-color: #FF6B35; /* Pop of Orange/Coral (Highlight) */
+            --text-dark: #1E1E1E;       /* Near Black for ultimate readability */
+            --text-light: #FDFDFF;      /* Off-White for dark backgrounds */
+            --background-main: #F4F6F9; /* Very light cool gray background */
+            --card-bg: #FFFFFF;         /* Pure white for card surfaces */
+            --border-color: #DDE2E7;    /* Light border lines */
+            --shadow-color: rgba(15, 28, 63, 0.15); 
+            --box-shadow: 0 8px 25px var(--shadow-color);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            /* Geometric Repeating Background Pattern */
+            background-color: var(--background-main);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%230f1c3f' stroke-width='1' stroke-opacity='0.05'%3E%3Cpath d='M0 60V0h60'/%3E%3Cpath d='M5 55L55 5'/%3E%3Cpath d='M10 60V10'/%3E%3Cpath d='M0 50h50'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+        
+        a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        a:hover {
+            color: var(--highlight-color); 
+        }
+
+        h1 {
+            color: var(--primary-color);
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            text-align: center;
+            font-weight: 700;
+        }
+
+        /* --- HEADER AND NAVIGATION --- */
+        .navbar {
+            /* Fixed and Glassy */
+            position: fixed; 
+            width: 100%;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.6); /* Semi-transparent white */
+            backdrop-filter: blur(10px); /* Glass effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari support */
+            border-bottom: 1px solid rgba(15, 28, 63, 0.1); 
+            
+            /* Existing styles */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 1.6em;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        /* --- SECTIONS --- */
+        .portfolio-section {
+            padding: 80px 5%;
+            min-height: 50vh;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* --- HOME SECTION LAYOUT --- */
+        .home-section {
+            position: relative;
+            overflow: hidden; 
+            padding-top: 100px; /* Ensure content starts below the fixed navbar */
+        }
+        
+        /* Decorative background elements for visual pop */
+        .home-section::before, .home-section::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 168, 150, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .home-section::before {
+            top: 10%;
+            left: -50px;
+        }
+
+        .home-section::after {
+            bottom: 5%;
+            right: -50px;
+            transform: rotate(45deg);
+        }
+        
+        .home-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative; 
+            z-index: 1;
+        }
+        
+        .image-placeholder {
+            flex-shrink: 0;
+            width: 300px; 
+            height: 300px; 
+            overflow: hidden;
+            border-radius: 50%; 
+            box-shadow: var(--box-shadow);
+            border: 8px solid var(--card-bg);
+            /* UPDATED: Initial state dark green/teal */
+            background: var(--secondary-color); 
+            transition: background 0.3s ease;
+        }
+        
+        .image-placeholder:hover {
+            /* UPDATED: Hover state near black */
+            background: #111111; 
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Placeholder: Setting initial dark background and light text for mock image */
+            content: url('https://placehold.co/300x300/00A896/FDFDFF?text=J.E.');
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .image-placeholder img:hover {
+            opacity: 1;
+        }
+
+        .text-content {
+            flex-grow: 1;
+            padding: 20px;
+            /* Glassy effect for the details box */
+            background-color: rgba(255, 255, 255, 0.4); 
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            
+            border-radius: 8px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15); /* Slightly stronger shadow */
+        }
+        
+        .skills-box {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: var(--background-main);
+            border-left: 5px solid var(--highlight-color);
+            border-radius: 6px;
+        }
+
+        .skills-box h2 {
+            text-align: left;
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+        
+        .skills-box ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skills-box li {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cert-note {
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+        
+        .project-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        .project-info p {
+            font-size: 0.9em;
+            color: var(--text-dark);
+        }
+
+        /* --- CERTIFICATES SECTION --- */
+        .certificate-container {
+            max-width: 800px;
+            margin: 30px auto;
+            text-align: center;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .certificate-image {
+            max-width: 100%;
+            height: auto;
+            border: 3px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 25px;
+            content: url('https://placehold.co/800x600/C0CBEB/2C3E50?text=Certificate+Image+Here');
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* Info on left, form on right */
+            gap: 40px;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+        
+        .contact-info, .contact-form-placeholder {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .contact-info h3, .contact-form-placeholder h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+        }
+        
+        .contact-form-placeholder input[type="text"],
+        .contact-form-placeholder input[type="email"],
+        .contact-form-placeholder textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        .contact-form-placeholder input:focus,
+        .contact-form-placeholder textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+
+        .contact-form-placeholder textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .contact-form-placeholder button {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            width: 100%; /* Full width button */
+        }
+
+        .contact-form-placeholder button:hover {
+            background-color: var(--primary-color);
+        }
+        
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            font-size: 0.9em;
+        }
+        
+        /* --- MEDIA QUERIES (FOR MOBILE VIEW) --- */
+        @media (max-width: 992px) {
+            .home-content {
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+
+            .home-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        
+            .image-placeholder {
+                margin-bottom: 20px;
+                width: 250px;
+                height: 250px;
+            }
+
+            .text-content {
+                padding: 15px;
+            }
+        
+            .skills-box ul {
+                justify-content: center;
+            }
+            
+            .skills-box h2 {
+                text-align: center;
+            }
+        
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card {
+                max-width: 90%;
+                margin: 0 auto;
+            }
+        }
